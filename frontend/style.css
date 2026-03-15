@@ -56,6 +56,10 @@ header h1 {
     letter-spacing: 0.5px;
 }
 
+.option .sub-label {
+    margin-top: 6px;
+}
+
 .option input, .option select {
     background: #0f3460;
     color: #e0e0e0;

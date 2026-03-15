@@ -25,18 +25,23 @@
 
     // Fetch models and populate dropdowns
     async function loadModels() {
-        const res = await fetch("/api/models");
-        const data = await res.json();
-        for (const cli of clis) {
-            const sel = document.getElementById("model-" + cli);
-            sel.innerHTML = "";
-            for (const m of data[cli].models) {
-                const opt = document.createElement("option");
-                opt.value = m;
-                opt.textContent = m;
-                if (m === data[cli].default) opt.selected = true;
-                sel.appendChild(opt);
+        try {
+            const res = await fetch("/api/models");
+            if (!res.ok) throw new Error("Failed to load models");
+            const data = await res.json();
+            for (const cli of clis) {
+                const sel = document.getElementById("model-" + cli);
+                sel.innerHTML = "";
+                for (const m of data[cli].models) {
+                    const opt = document.createElement("option");
+                    opt.value = m;
+                    opt.textContent = m;
+                    if (m === data[cli].default) opt.selected = true;
+                    sel.appendChild(opt);
+                }
             }
+        } catch (e) {
+            console.error("Failed to load models:", e);
         }
     }
 
@@ -86,6 +91,7 @@
     }
 
     async function startRun() {
+        if (currentRunId) return;
         const prompt = promptEl.value.trim();
         if (!prompt) return;
 
@@ -176,6 +182,7 @@
 
         ws.onclose = () => {
             setRunning(false);
+            currentRunId = null;
         };
     }
 

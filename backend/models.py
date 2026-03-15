@@ -1,7 +1,7 @@
 MODELS = {
     "claude": {
-        "models": ["opus", "sonnet", "haiku"],
-        "default": "opus",
+        "models": ["claude-opus-4-6", "claude-sonnet-4-6", "claude-haiku-4-5"],
+        "default": "claude-opus-4-6",
         "efforts": ["low", "medium", "high", "max"],
         "default_effort": "max",
     },

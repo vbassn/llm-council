@@ -37,11 +37,11 @@ runs: dict[str, dict] = {}
 
 def build_cli_command(cli: str, model: str, prompt: str, claude_effort: str = "max", codex_effort: str = "xhigh") -> list[str]:
     if cli == "claude":
-        return ["claude", "-p", "--model", model, "--effort", claude_effort, prompt]
+        return ["claude", "-p", "--model", model, "--effort", claude_effort, "--dangerously-skip-permissions", prompt]
     elif cli == "codex":
-        return ["codex", "exec", prompt, "-m", model, "-c", f'model_reasoning_effort="{codex_effort}"']
+        return ["codex", "exec", prompt, "-m", model, "-c", f'model_reasoning_effort="{codex_effort}"', "--dangerously-bypass-approvals-and-sandbox"]
     elif cli == "gemini":
-        return ["gemini", "-p", prompt, "-m", model]
+        return ["gemini", "-p", prompt, "-m", model, "-y"]
     raise ValueError(f"Unknown CLI: {cli}")
 
 

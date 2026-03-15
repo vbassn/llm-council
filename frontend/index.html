@@ -1,2 +1,75 @@
 <!DOCTYPE html>
-<html><body><h1>LLM Council</h1></body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Council</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>LLM Council</h1>
+    </header>
+
+    <main>
+        <section id="controls">
+            <textarea id="prompt" placeholder="Enter your prompt..." rows="5"></textarea>
+
+            <div id="options-row">
+                <div class="option">
+                    <label for="working-dir">Working Directory</label>
+                    <input type="text" id="working-dir" value="." />
+                </div>
+
+                <div class="option">
+                    <label for="model-claude">Claude</label>
+                    <select id="model-claude"></select>
+                </div>
+
+                <div class="option">
+                    <label for="model-codex">Codex</label>
+                    <select id="model-codex"></select>
+                </div>
+
+                <div class="option">
+                    <label for="model-gemini">Gemini</label>
+                    <select id="model-gemini"></select>
+                </div>
+            </div>
+
+            <div id="iteration-row">
+                <label>
+                    <input type="checkbox" id="multi-run" />
+                    Run multiple iterations
+                </label>
+                <input type="number" id="iteration-count" min="2" max="50" value="3" disabled />
+            </div>
+
+            <div id="button-row">
+                <button id="run-btn">Run</button>
+                <button id="cancel-btn" style="display:none;">Cancel</button>
+            </div>
+        </section>
+
+        <section id="results" style="display:none;">
+            <div id="tabs"></div>
+            <div id="columns">
+                <div class="column">
+                    <div class="col-header"><span class="cli-name" id="header-claude">Claude</span> <span id="status-claude" class="status"></span></div>
+                    <pre id="output-claude"></pre>
+                </div>
+                <div class="column">
+                    <div class="col-header"><span class="cli-name" id="header-codex">Codex</span> <span id="status-codex" class="status"></span></div>
+                    <pre id="output-codex"></pre>
+                </div>
+                <div class="column">
+                    <div class="col-header"><span class="cli-name" id="header-gemini">Gemini</span> <span id="status-gemini" class="status"></span></div>
+                    <pre id="output-gemini"></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

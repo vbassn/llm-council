@@ -15,6 +15,8 @@ MODELS = {
             "o4-mini",
         ],
         "default": "gpt-5.4",
+        "efforts": ["low", "medium", "high", "xhigh"],
+        "default_effort": "xhigh",
     },
     "gemini": {
         "models": [

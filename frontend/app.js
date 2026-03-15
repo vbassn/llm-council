@@ -40,16 +40,19 @@
                     sel.appendChild(opt);
                 }
             }
-            // Populate Claude effort dropdown
-            if (data.claude.efforts) {
-                const effortSel = document.getElementById("claude-effort");
-                effortSel.innerHTML = "";
-                for (const e of data.claude.efforts) {
-                    const opt = document.createElement("option");
-                    opt.value = e;
-                    opt.textContent = e;
-                    if (e === data.claude.default_effort) opt.selected = true;
-                    effortSel.appendChild(opt);
+            // Populate effort dropdowns for CLIs that have them
+            for (const cli of clis) {
+                if (data[cli].efforts) {
+                    const effortSel = document.getElementById(cli + "-effort");
+                    if (!effortSel) continue;
+                    effortSel.innerHTML = "";
+                    for (const e of data[cli].efforts) {
+                        const opt = document.createElement("option");
+                        opt.value = e;
+                        opt.textContent = e;
+                        if (e === data[cli].default_effort) opt.selected = true;
+                        effortSel.appendChild(opt);
+                    }
                 }
             }
         } catch (e) {
@@ -138,6 +141,7 @@
                 models: models,
                 iterations: totalIterations,
                 claude_effort: document.getElementById("claude-effort").value,
+                codex_effort: document.getElementById("codex-effort").value,
             }),
         });
 

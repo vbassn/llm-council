@@ -28,17 +28,18 @@ class RunRequest(BaseModel):
     models: dict[str, str] = {}
     iterations: int = 1
     claude_effort: str = "max"
+    codex_effort: str = "xhigh"
 
 
 # run_id -> {"messages": [...], "processes": [...], "cancelled": bool}
 runs: dict[str, dict] = {}
 
 
-def build_cli_command(cli: str, model: str, prompt: str, claude_effort: str = "max") -> list[str]:
+def build_cli_command(cli: str, model: str, prompt: str, claude_effort: str = "max", codex_effort: str = "xhigh") -> list[str]:
     if cli == "claude":
         return ["claude", "-p", "--model", model, "--effort", claude_effort, prompt]
     elif cli == "codex":
-        return ["codex", "exec", prompt, "-m", model]
+        return ["codex", "exec", prompt, "-m", model, "-c", f'model_reasoning_effort="{codex_effort}"']
     elif cli == "gemini":
         return ["gemini", "-p", prompt, "-m", model]
     raise ValueError(f"Unknown CLI: {cli}")
@@ -97,7 +98,7 @@ async def run_orchestrator(run_id: str, request: RunRequest):
         tasks = []
         for cli in clis:
             model = request.models.get(cli, MODELS[cli]["default"])
-            cmd = build_cli_command(cli, model, request.prompt, request.claude_effort)
+            cmd = build_cli_command(cli, model, request.prompt, request.claude_effort, request.codex_effort)
             tasks.append(stream_process(run_id, cli, iteration, cmd, request.working_dir))
 
         await asyncio.gather(*tasks)

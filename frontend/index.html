@@ -4,75 +4,83 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LLM Council</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <header>
-        <h1>LLM Council</h1>
-    </header>
-
-    <main>
-        <section id="controls">
-            <textarea id="prompt" placeholder="Enter your prompt..." rows="5"></textarea>
-
-            <div id="options-row">
-                <div class="option">
-                    <label for="working-dir">Working Directory</label>
-                    <input type="text" id="working-dir" value="." />
-                </div>
-
-                <div class="option">
-                    <label for="model-claude">Claude</label>
-                    <select id="model-claude"></select>
-                    <label for="claude-effort" class="sub-label">Effort</label>
-                    <select id="claude-effort"></select>
-                </div>
-
-                <div class="option">
-                    <label for="model-codex">Codex</label>
-                    <select id="model-codex"></select>
-                    <label for="codex-effort" class="sub-label">Effort</label>
-                    <select id="codex-effort"></select>
-                </div>
-
-                <div class="option">
-                    <label for="model-gemini">Gemini</label>
-                    <select id="model-gemini"></select>
+    <div class="app-shell">
+        <div class="app-frame">
+            <div class="topbar">
+                <div>
+                    <span class="topbar-eyebrow">Multi-LLM Runner</span>
+                    <h1>LLM Council</h1>
                 </div>
             </div>
 
-            <div id="iteration-row">
-                <label>
-                    <input type="checkbox" id="multi-run" />
-                    Run multiple iterations
-                </label>
-                <input type="number" id="iteration-count" min="2" max="50" value="3" disabled />
-            </div>
+            <section id="controls">
+                <textarea id="prompt" placeholder="Enter your prompt..." rows="5"></textarea>
 
-            <div id="button-row">
-                <button id="run-btn">Run</button>
-                <button id="cancel-btn" style="display:none;">Cancel</button>
-            </div>
-        </section>
+                <div id="options-row">
+                    <div class="option">
+                        <label for="working-dir">Working Directory</label>
+                        <input type="text" id="working-dir" value="." />
+                    </div>
 
-        <section id="results" style="display:none;">
-            <div id="tabs"></div>
-            <div id="columns">
-                <div class="column">
-                    <div class="col-header"><span class="cli-name" id="header-claude">Claude</span> <span id="status-claude" class="status"></span></div>
-                    <pre id="output-claude"></pre>
+                    <div class="option">
+                        <label for="model-claude">Claude</label>
+                        <select id="model-claude"></select>
+                        <label for="claude-effort" class="sub-label">Effort</label>
+                        <select id="claude-effort"></select>
+                    </div>
+
+                    <div class="option">
+                        <label for="model-codex">Codex</label>
+                        <select id="model-codex"></select>
+                        <label for="codex-effort" class="sub-label">Effort</label>
+                        <select id="codex-effort"></select>
+                    </div>
+
+                    <div class="option">
+                        <label for="model-gemini">Gemini</label>
+                        <select id="model-gemini"></select>
+                    </div>
                 </div>
-                <div class="column">
-                    <div class="col-header"><span class="cli-name" id="header-codex">Codex</span> <span id="status-codex" class="status"></span></div>
-                    <pre id="output-codex"></pre>
+
+                <div id="iteration-row">
+                    <label>
+                        <input type="checkbox" id="multi-run" />
+                        Run multiple iterations
+                    </label>
+                    <input type="number" id="iteration-count" min="2" max="50" value="3" disabled />
                 </div>
-                <div class="column">
-                    <div class="col-header"><span class="cli-name" id="header-gemini">Gemini</span> <span id="status-gemini" class="status"></span></div>
-                    <pre id="output-gemini"></pre>
+
+                <div id="button-row">
+                    <button id="run-btn">Run</button>
+                    <button id="cancel-btn" style="display:none;">Cancel</button>
                 </div>
-            </div>
-        </section>
-    </main>
+            </section>
+
+            <section id="results" style="display:none;">
+                <div id="tabs"></div>
+                <div id="columns">
+                    <div class="column">
+                        <div class="col-header"><span class="cli-name" id="header-claude">Claude</span> <span id="status-claude" class="status"></span></div>
+                        <pre id="output-claude"></pre>
+                    </div>
+                    <div class="column">
+                        <div class="col-header"><span class="cli-name" id="header-codex">Codex</span> <span id="status-codex" class="status"></span></div>
+                        <pre id="output-codex"></pre>
+                    </div>
+                    <div class="column">
+                        <div class="col-header"><span class="cli-name" id="header-gemini">Gemini</span> <span id="status-gemini" class="status"></span></div>
+                        <pre id="output-gemini"></pre>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
 
     <script src="/static/app.js"></script>
 </body>

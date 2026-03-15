@@ -2,6 +2,8 @@ MODELS = {
     "claude": {
         "models": ["opus", "sonnet", "haiku"],
         "default": "opus",
+        "efforts": ["low", "medium", "high", "max"],
+        "default_effort": "max",
     },
     "codex": {
         "models": [

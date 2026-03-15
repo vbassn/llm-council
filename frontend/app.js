@@ -40,6 +40,18 @@
                     sel.appendChild(opt);
                 }
             }
+            // Populate Claude effort dropdown
+            if (data.claude.efforts) {
+                const effortSel = document.getElementById("claude-effort");
+                effortSel.innerHTML = "";
+                for (const e of data.claude.efforts) {
+                    const opt = document.createElement("option");
+                    opt.value = e;
+                    opt.textContent = e;
+                    if (e === data.claude.default_effort) opt.selected = true;
+                    effortSel.appendChild(opt);
+                }
+            }
         } catch (e) {
             console.error("Failed to load models:", e);
         }
@@ -125,6 +137,7 @@
                 working_dir: workDirEl.value,
                 models: models,
                 iterations: totalIterations,
+                claude_effort: document.getElementById("claude-effort").value,
             }),
         });
 

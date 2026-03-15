@@ -27,15 +27,16 @@ class RunRequest(BaseModel):
     working_dir: str = "."
     models: dict[str, str] = {}
     iterations: int = 1
+    claude_effort: str = "max"
 
 
 # run_id -> {"messages": [...], "processes": [...], "cancelled": bool}
 runs: dict[str, dict] = {}
 
 
-def build_cli_command(cli: str, model: str, prompt: str) -> list[str]:
+def build_cli_command(cli: str, model: str, prompt: str, claude_effort: str = "max") -> list[str]:
     if cli == "claude":
-        return ["claude", "-p", "--model", model, prompt]
+        return ["claude", "-p", "--model", model, "--effort", claude_effort, prompt]
     elif cli == "codex":
         return ["codex", "exec", prompt, "-m", model]
     elif cli == "gemini":
@@ -96,7 +97,7 @@ async def run_orchestrator(run_id: str, request: RunRequest):
         tasks = []
         for cli in clis:
             model = request.models.get(cli, MODELS[cli]["default"])
-            cmd = build_cli_command(cli, model, request.prompt)
+            cmd = build_cli_command(cli, model, request.prompt, request.claude_effort)
             tasks.append(stream_process(run_id, cli, iteration, cmd, request.working_dir))
 
         await asyncio.gather(*tasks)

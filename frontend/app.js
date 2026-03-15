@@ -46,11 +46,11 @@
                     const effortSel = document.getElementById(cli + "-effort");
                     if (!effortSel) continue;
                     effortSel.innerHTML = "";
-                    for (const e of data[cli].efforts) {
+                    for (const effort of data[cli].efforts) {
                         const opt = document.createElement("option");
-                        opt.value = e;
-                        opt.textContent = e;
-                        if (e === data[cli].default_effort) opt.selected = true;
+                        opt.value = effort;
+                        opt.textContent = effort;
+                        if (effort === data[cli].default_effort) opt.selected = true;
                         effortSel.appendChild(opt);
                     }
                 }

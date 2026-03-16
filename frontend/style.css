@@ -301,7 +301,8 @@ button, input, textarea, select { font: inherit; }
     line-height: 1.6;
     min-height: 300px;
     max-height: 600px;
-    color: var(--ink);
+    color: rgba(255, 255, 255, 0.88);
+    background: linear-gradient(180deg, rgba(16, 16, 22, 0.96), rgba(27, 27, 34, 0.94));
 }
 
 /* Status indicators */
